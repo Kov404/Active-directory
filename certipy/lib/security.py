@@ -11,8 +11,8 @@ This module provides classes for handling security descriptors related to:
 import re
 from typing import Any, Dict
 
-from impacket.ldap import ldaptypes
-from impacket.uuid import bin_to_string
+from certipy.lib.protocol import ldaptypes
+from certipy.lib.protocol.ldaptypes import bin_to_string
 from ldap3.protocol.formatters.formatters import format_sid
 
 from certipy.lib.constants import (

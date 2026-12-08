@@ -23,14 +23,15 @@ from typing import Any, Dict, List, Optional, Protocol, Tuple, Union
 
 import httpx
 from cryptography.hazmat.primitives.asymmetric.types import PrivateKeyTypes
-from impacket.dcerpc.v5 import rpcrt
-from impacket.dcerpc.v5.dcom.oaut import string_to_bin
-from impacket.dcerpc.v5.dcomrt import DCOMANSWER, DCOMCALL, DCOMConnection, IRemUnknown2
-from impacket.dcerpc.v5.dtypes import DWORD, LPWSTR, NULL, PBYTE, ULONG
-from impacket.dcerpc.v5.ndr import NDRCALL, NDRSTRUCT
-from impacket.dcerpc.v5.nrpc import checkNullString
-from impacket.dcerpc.v5.rpcrt import RPC_C_AUTHN_LEVEL_PKT_PRIVACY
-from impacket.uuid import uuidtup_to_bin
+from certipy.lib.protocol.dcerpc.transport import DCERPC_v5, DCERPCException
+from certipy.lib.protocol.dcerpc.constants import RPC_C_AUTHN_LEVEL_PKT_PRIVACY
+from certipy.lib.protocol.dcerpc.ndr import (
+    DCOMANSWER, DCOMCALL, DWORD, LPWSTR, NDRCALL, NDRSTRUCT, NULL, PBYTE, ULONG,
+    checkNullString,
+)
+from certipy.lib.protocol.dcerpc.dcom import DCOMConnection, IRemUnknown2
+from certipy.lib.protocol.ldaptypes import string_to_bin
+from certipy.lib.protocol.ldaptypes import uuidtup_to_bin
 
 from certipy.commands.ca import CA, ICertCustom
 from certipy.lib.certificate import (
@@ -182,7 +183,7 @@ class ICertRequestD(ICertCustom):
         self._iid = IID_ICertRequestD
 
 
-class DCERPCSessionError(rpcrt.DCERPCException):
+class DCERPCSessionError(DCERPCException):
     """
     Custom exception for handling certificate request errors.
 
@@ -200,7 +201,7 @@ class DCERPCSessionError(rpcrt.DCERPCException):
             error_code: Numeric error code
             packet: The RPC packet that caused the error
         """
-        rpcrt.DCERPCException.__init__(self, error_string, error_code, packet)
+        DCERPCException.__init__(self, error_string, error_code, packet)
 
     def __str__(self) -> str:
         """
@@ -928,7 +929,7 @@ class RPCRequestInterface:
         self._dce = None
 
     @property
-    def dce(self) -> Optional[rpcrt.DCERPC_v5]:
+    def dce(self) -> Optional[DCERPC_v5]:
         """
         Get or establish an RPC connection to the certificate authority.
 
@@ -961,7 +962,7 @@ class RPCRequestInterface:
 
         This wrapper method properly handles the DCE RPC request to ensure static
         code analysis tools correctly understand the return value. The underlying
-        impacket.dcerpc.v5.rpcrt.DCERPC_v5.request method has type annotation
+        impacket.dcerpc.v5.DCERPC_v5.request method has type annotation
         issues that cause some analyzers to think it never returns.
 
         Args:

@@ -17,16 +17,18 @@ import struct
 import time
 from typing import Any, List, Optional, Union
 
-from impacket.dcerpc.v5 import rpcrt, rrp, scmr
-from impacket.dcerpc.v5.dcom.oaut import VARIANT
-from impacket.dcerpc.v5.dcomrt import DCOMANSWER, DCOMCALL, IRemUnknown, IRemUnknown2
-from impacket.dcerpc.v5.dtypes import DWORD, LONG, LPWSTR, PBYTE, ULONG, WSTR
-from impacket.dcerpc.v5.ndr import NDRSTRUCT
-from impacket.dcerpc.v5.nrpc import checkNullString
-from impacket.dcerpc.v5.rpcrt import RPC_C_AUTHN_LEVEL_PKT_PRIVACY, DCERPCException
-from impacket.ldap import ldaptypes
-from impacket.smbconnection import SMBConnection
-from impacket.uuid import string_to_bin, uuidtup_to_bin
+from certipy.lib.protocol.dcerpc import rrp, scmr
+from certipy.lib.protocol.dcerpc.transport import DCERPC_v5, DCERPCException
+from certipy.lib.protocol.dcerpc import constants as rpcrt
+from certipy.lib.protocol.dcerpc.constants import RPC_C_AUTHN_LEVEL_PKT_PRIVACY
+from certipy.lib.protocol.dcerpc.ndr import (
+    DCOMANSWER, DCOMCALL, DWORD, LONG, LPWSTR, NDRSTRUCT, PBYTE, ULONG, VARIANT, WSTR,
+    checkNullString,
+)
+from certipy.lib.protocol.dcerpc.dcom import IRemUnknown, IRemUnknown2
+from certipy.lib.protocol import ldaptypes
+from certipy.lib.protocol.smb.client import SMBConnection
+from certipy.lib.protocol.ldaptypes import string_to_bin, uuidtup_to_bin
 
 from certipy.lib.certificate import NameOID, create_pfx, der_to_cert, load_pfx, x509
 from certipy.lib.constants import CertificateAuthorityRights
@@ -328,7 +330,7 @@ def _parse_enrollment_agent_rights(
     Returns:
         List of EnrollmentAgentRestriction objects
     """
-    from impacket.ldap import ldaptypes
+    from certipy.lib.protocol import ldaptypes
     from ldap3.protocol.formatters.formatters import format_sid
 
     restrictions: List[EnrollmentAgentRestriction] = []

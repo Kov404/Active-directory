@@ -22,7 +22,7 @@ from asn1crypto import algos as asn1algos
 from asn1crypto import cms as asn1cms
 from asn1crypto import keys as asn1keys
 from asn1crypto import x509 as asn1x509
-from impacket.krb5 import constants
+from certipy.lib.protocol.kerberos import constants
 
 from certipy.lib.certificate import (
     cert_to_der,

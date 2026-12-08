@@ -29,17 +29,21 @@ from typing import Any, List, Literal, Optional, Tuple, Union, cast
 import bs4
 import httpx
 from cryptography.hazmat.primitives.asymmetric import rsa
-from impacket.dcerpc.v5 import epm
-from impacket.examples import logger as _impacket_logger
-from impacket.examples.ntlmrelayx.attacks import ProtocolAttack
-from impacket.examples.ntlmrelayx.clients import rpcrelayclient
-from impacket.examples.ntlmrelayx.clients.httprelayclient import HTTPRelayClient
-from impacket.examples.ntlmrelayx.servers import SMBRelayServer
-from impacket.examples.ntlmrelayx.utils.config import NTLMRelayxConfig
-from impacket.examples.ntlmrelayx.utils.targetsutils import TargetsProcessor
-from impacket.nt_errors import STATUS_ACCESS_DENIED, STATUS_SUCCESS
-from impacket.ntlm import NTLMAuthChallenge, NTLMAuthChallengeResponse
-from impacket.spnego import SPNEGO_NegTokenResp
+from certipy.lib.protocol.dcerpc import epm
+from certipy.lib.protocol.dcerpc.transport import DCERPCException
+from certipy.lib.protocol.relay import clients as rpcrelayclient
+from certipy.lib.protocol.relay.attacks import ProtocolAttack
+from certipy.lib.protocol.relay.clients import (
+    DummyOp,
+    HTTPRelayClient,
+    RPCRelayClient,
+)
+from certipy.lib.protocol.relay.config import NTLMRelayxConfig
+from certipy.lib.protocol.relay.server import SMBRelayServer
+from certipy.lib.protocol.relay.targets import TargetsProcessor
+from certipy.lib.protocol.nt_errors import STATUS_ACCESS_DENIED, STATUS_SUCCESS
+from certipy.lib.protocol.ntlm.messages import NTLMAuthChallenge, NTLMAuthChallengeResponse
+from certipy.lib.protocol.spnego.tokens import SPNEGO_NegTokenResp
 
 from certipy.lib.certificate import (
     create_csr,
@@ -1069,8 +1073,7 @@ def entry(options: argparse.Namespace) -> None:
     Args:
         options: Command line arguments
     """
-    # Initialize logging from Impacket
-    _impacket_logger.init()
+    # Logging is initialized by certipy.lib.logger
 
     relay = Relay(**vars(options))
     relay.start()

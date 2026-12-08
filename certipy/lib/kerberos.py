@@ -23,28 +23,20 @@ from typing import Any, Dict, Generator, Optional, Tuple, cast
 import httpx
 from Cryptodome.Cipher import ARC4
 from Cryptodome.Hash import HMAC, MD5
-from impacket.krb5 import constants
-from impacket.krb5.asn1 import AP_REQ, TGS_REP, Authenticator, seq_set
-from impacket.krb5.ccache import CCache
-from impacket.krb5.crypto import Key
-from impacket.krb5.gssapi import (
-    GSS_C_CONF_FLAG,
-    GSS_C_INTEG_FLAG,
-    GSS_C_REPLAY_FLAG,
-    GSS_C_SEQUENCE_FLAG,
-    GSS_HMAC,
-    GSS_RC4,
-)
-from impacket.krb5.gssapi import GSSAPI as create_kerberos_cipher  # noqa: N811
-from impacket.krb5.gssapi import (
+from certipy.lib.protocol.kerberos import constants
+from certipy.lib.protocol.kerberos import (
+    AP_REQ, TGS_REP, Authenticator, seq_set,
+    CCache, Key,
+    GSS_C_CONF_FLAG, GSS_C_INTEG_FLAG, GSS_C_REPLAY_FLAG, GSS_C_SEQUENCE_FLAG,
+    GSS_HMAC, GSS_RC4,
     GSSAPI_RC4,
-    KG_USAGE_ACCEPTOR_SEAL,
-    KG_USAGE_INITIATOR_SEAL,
+    KG_USAGE_ACCEPTOR_SEAL, KG_USAGE_INITIATOR_SEAL,
     CheckSumField,
+    KerberosError, getKerberosTGS, getKerberosTGT,
+    KerberosTime, Principal, Ticket,
 )
-from impacket.krb5.kerberosv5 import KerberosError, getKerberosTGS, getKerberosTGT
-from impacket.krb5.types import KerberosTime, Principal, Ticket
-from impacket.spnego import SPNEGO_NegTokenInit, TypesMech
+from certipy.lib.protocol.kerberos import GSSAPI as create_kerberos_cipher  # noqa: N811
+from certipy.lib.protocol.spnego.tokens import SPNEGO_NegTokenInit, TypesMech
 from pyasn1.codec.ber import decoder, encoder
 from pyasn1.type.univ import noValue
 
@@ -907,7 +899,7 @@ def get_tgs(
                     and not tgt
                     and not tgs
                 ):
-                    from impacket.ntlm import compute_lmhash, compute_nthash
+                    from certipy.lib.protocol.ntlm.compute import compute_lmhash, compute_nthash
 
                     logging.warning(
                         "AES encryption not supported by KDC, falling back to RC4"

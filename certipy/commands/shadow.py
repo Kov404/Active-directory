@@ -22,7 +22,7 @@ from typing import List, Optional, Tuple, Union
 
 import ldap3
 from cryptography.hazmat.primitives.asymmetric.types import PrivateKeyTypes
-from impacket.examples.ntlmrelayx.utils import shadow_credentials
+from certipy.lib.protocol import shadow_credentials
 
 from certipy.lib.certificate import create_pfx, x509
 from certipy.lib.errors import handle_error
@@ -458,7 +458,7 @@ class Shadow:
             )
 
             logging.info(
-                f"DeviceID: {key_credential_device_id or "Unknown"} | "
+                f"DeviceID: {key_credential_device_id or 'Unknown'} | "
                 f"Creation Time (UTC): {creation_time_str}"
             )
 

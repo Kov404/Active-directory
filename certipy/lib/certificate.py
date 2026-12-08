@@ -47,7 +47,7 @@ from cryptography.hazmat.primitives.serialization import (
 )
 from cryptography.x509 import SubjectAlternativeName, SubjectKeyIdentifier
 from cryptography.x509.oid import ExtensionOID, NameOID
-from impacket.dcerpc.v5.nrpc import checkNullString
+from certipy.lib.protocol.helpers import check_null_string as checkNullString
 from pyasn1.codec.der import decoder
 from pyasn1.type.char import UTF8String
 

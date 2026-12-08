@@ -25,7 +25,8 @@ from typing import Any, Dict, List, Optional, Set, Tuple, cast
 import httpx
 import requests
 from asn1crypto import x509
-from impacket.dcerpc.v5 import rpcrt, rrp
+from certipy.lib.protocol.dcerpc.transport import DCERPC_v5
+from certipy.lib.protocol.dcerpc import rrp
 
 from certipy.lib.constants import (
     EXTENDED_RIGHTS_MAP,
@@ -136,7 +137,7 @@ class Find:
 
     def open_remote_registry(
         self, target_ip: str, dns_host_name: str
-    ) -> Optional[rpcrt.DCERPC_v5]:
+    ) -> Optional[DCERPC_v5]:
         """
         Open a connection to the remote registry service.
 

@@ -24,7 +24,8 @@ import ldap3
 import ldap3.strategy
 import ldap3.strategy.sync
 from cryptography.hazmat.primitives.asymmetric.types import PrivateKeyTypes
-from impacket.ntlm import NTLMSSP_NEGOTIATE_SEAL, NTLMAuthChallenge
+from certipy.lib.protocol.ntlm.constants import NTLMSSP_NEGOTIATE_SEAL
+from certipy.lib.protocol.ntlm.messages import NTLMAuthChallenge
 from ldap3.core.exceptions import LDAPExceptionError
 from ldap3.core.results import (
     RESULT_INVALID_CREDENTIALS,

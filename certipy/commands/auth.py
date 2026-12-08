@@ -20,35 +20,28 @@ from typing import Any, Optional, Union
 from asn1crypto import cms, core
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.asymmetric.types import PrivateKeyTypes
-from impacket.dcerpc.v5.rpcrt import TypeSerialization1
-from impacket.examples.ldap_shell import LdapShell as _LdapShell
-from impacket.krb5 import constants
-from impacket.krb5.asn1 import (
+from certipy.lib.protocol.kerberos import constants
+from certipy.lib.protocol.kerberos import (
     AD_IF_RELEVANT,
-    AP_REQ,
-    AS_REP,
-    TGS_REP,
-    TGS_REQ,
-    Authenticator,
-    EncASRepPart,
-    EncTicketPart,
+    AP_REQ, AS_REP, TGS_REP, TGS_REQ,
+    Authenticator, EncASRepPart, EncTicketPart,
+    TicketAsn1,
+    seq_set, seq_set_iter,
+    CCache, Key, _enctype_table,
+    KerberosError, sendReceive,
+    NTLM_SUPPLEMENTAL_CREDENTIAL, PAC_CREDENTIAL_DATA,
+    PAC_CREDENTIAL_INFO, PAC_INFO_BUFFER, PACTYPE,
+    TypeSerialization1,
+    KerberosTime, Principal, Ticket,
 )
-from impacket.krb5.asn1 import Ticket as TicketAsn1
-from impacket.krb5.asn1 import (
-    seq_set,
-    seq_set_iter,
-)
-from impacket.krb5.ccache import CCache
-from impacket.krb5.crypto import Key, _enctype_table
-from impacket.krb5.kerberosv5 import KerberosError, sendReceive
-from impacket.krb5.pac import (
-    NTLM_SUPPLEMENTAL_CREDENTIAL,
-    PAC_CREDENTIAL_DATA,
-    PAC_CREDENTIAL_INFO,
-    PAC_INFO_BUFFER,
-    PACTYPE,
-)
-from impacket.krb5.types import KerberosTime, Principal, Ticket
+import cmd as _cmd_module
+
+
+class _LdapShell(_cmd_module.Cmd):
+    def __init__(self, tcp_shell, domain_dumper, client):
+        super().__init__(stdin=tcp_shell.stdin, stdout=tcp_shell.stdout)
+        self.client = client
+        self.domain_dumper = domain_dumper
 from pyasn1.codec.der import decoder, encoder
 from pyasn1.type.univ import noValue
 

@@ -8,7 +8,6 @@ packages_to_collect = [
     'certipy',
     'asn1crypto',
     'cryptography',
-    'impacket',
     'ldap3',
     'pyasn1',
     'dnspython',

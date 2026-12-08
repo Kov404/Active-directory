@@ -12,13 +12,10 @@ Functions:
 import traceback
 from typing import Dict, Tuple
 
-from impacket import hresult_errors
-from impacket.krb5.kerberosv5 import constants as krb5_constants
-
 from certipy.lib.logger import is_verbose, logging
+from certipy.lib.protocol.errors import HRESULT_ERRORS, KRB5_ERROR_MESSAGES as _KRB5
 
-# Import Kerberos error message dictionary for easier access
-KRB5_ERROR_MESSAGES: Dict[int, Tuple[str, str]] = krb5_constants.ERROR_MESSAGES
+KRB5_ERROR_MESSAGES: Dict[int, Tuple[str, str]] = _KRB5
 
 
 def translate_error_code(error_code: int) -> str:
@@ -35,18 +32,12 @@ def translate_error_code(error_code: int) -> str:
         >>> translate_error_code(0x80090311)
         'code: 0x80090311 - SEC_E_LOGON_DENIED - The token supplied to the function is invalid'
     """
-    # Mask to 32 bits to handle sign extension issues
     masked_code = error_code & 0xFFFFFFFF
 
-    # Look up in the impacket error dictionary
-    if masked_code in hresult_errors.ERROR_MESSAGES:
-        error_tuple: Tuple[str, str] = hresult_errors.ERROR_MESSAGES[masked_code]
-        error_short, error_detail = error_tuple
-
-        # Format the message with all information
+    if masked_code in HRESULT_ERRORS:
+        error_short, error_detail = HRESULT_ERRORS[masked_code]
         return f"code: 0x{masked_code:x} - {error_short} - {error_detail}"
     else:
-        # Handle unknown error codes
         return f"unknown error code: 0x{masked_code:x}"
 
 

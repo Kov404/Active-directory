@@ -8,9 +8,12 @@ methods including Kerberos and NTLM.
 
 from typing import Optional
 
-from impacket import uuid
-from impacket.dcerpc.v5 import epm, rpcrt, transport
-from impacket.dcerpc.v5.dcomrt import DCOMConnection
+from certipy.lib.protocol import ldaptypes as uuid
+from certipy.lib.protocol.dcerpc import epm
+from certipy.lib.protocol.dcerpc import transport
+from certipy.lib.protocol.dcerpc.transport import DCERPC_v5, DCERPCException
+from certipy.lib.protocol.dcerpc import constants as rpcrt
+from certipy.lib.protocol.dcerpc.dcom import DCOMConnection
 
 from certipy.lib.errors import handle_error
 from certipy.lib.kerberos import get_tgs
@@ -71,7 +74,7 @@ def get_dce_rpc_from_string_binding(
     target_ip: Optional[str] = None,
     remote_name: Optional[str] = None,
     auth_level: int = rpcrt.RPC_C_AUTHN_LEVEL_PKT_PRIVACY,
-) -> rpcrt.DCERPC_v5:
+) -> DCERPC_v5:
     """
     Create a DCE RPC connection from a string binding.
 
@@ -188,7 +191,7 @@ def get_dce_rpc(
     dynamic: bool = False,
     auth_level_np: int = rpcrt.RPC_C_AUTHN_LEVEL_PKT_PRIVACY,
     auth_level_dyn: int = rpcrt.RPC_C_AUTHN_LEVEL_PKT_PRIVACY,
-) -> Optional[rpcrt.DCERPC_v5]:
+) -> Optional[DCERPC_v5]:
     """
     Get a connected DCE RPC interface.
 
@@ -208,7 +211,7 @@ def get_dce_rpc(
         Connected DCERPC_v5 object or None if all connection attempts fail
     """
 
-    def _try_binding(string_binding: str, auth_level: int) -> Optional[rpcrt.DCERPC_v5]:
+    def _try_binding(string_binding: str, auth_level: int) -> Optional[DCERPC_v5]:
         """Try to connect to a specific string binding."""
         dce = get_dce_rpc_from_string_binding(
             string_binding, target, timeout, auth_level=auth_level
@@ -235,7 +238,7 @@ def get_dce_rpc(
                 handle_error(True)
             return None
 
-    def _try_np() -> Optional[rpcrt.DCERPC_v5]:
+    def _try_np() -> Optional[DCERPC_v5]:
         """Try named pipe connection."""
         if not target.target_ip:
             logging.error("Target IP is not set")
@@ -244,7 +247,7 @@ def get_dce_rpc(
         string_binding = f"ncacn_np:{target.target_ip}[{named_pipe}]"
         return _try_binding(string_binding, auth_level=auth_level_np)
 
-    def _try_dyn() -> Optional[rpcrt.DCERPC_v5]:
+    def _try_dyn() -> Optional[DCERPC_v5]:
         """Try dynamic endpoint connection."""
         if not target.target_ip:
             logging.error("Target IP is not set")

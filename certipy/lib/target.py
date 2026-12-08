@@ -21,7 +21,7 @@ import socket
 from typing import Dict, Optional, Tuple
 
 from dns.resolver import Resolver
-from impacket.krb5.ccache import CCache
+from certipy.lib.protocol.kerberos.ccache import CCache
 
 from certipy.lib.errors import handle_error
 from certipy.lib.logger import logging
